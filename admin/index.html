@@ -111,7 +111,7 @@
   <div id="message" class="msg" hidden></div>
   <div id="view"></div>
 </main>
-<footer>みどりの工作室 管理画面<span class="ver">v1.0</span></footer>
+<footer>みどりの工作室 管理画面<span class="ver">v1.1</span></footer>
 <script>
 const CLIENT_ID = '79767718688-kkcivdeojo19iaktbs2he97200ulnlio.apps.googleusercontent.com';
 const API_URL = 'https://script.google.com/macros/s/AKfycbxtI6yRRm6wFwVWxJaZZWr0A7KM1ohJ1hHwjubDS15ftzXF6ZZLXGheJjYkOlP4rYBk/exec';
@@ -526,7 +526,10 @@ function viewPending() {
     el('p', { class: 'meta' }, p.name + '　' + p.email),
     el('p', { class: 'meta' }, p.date + ' 登録'),
     p.note ? el('p', { class: 'meta', style: 'color:var(--warn)' }, p.note) : null,
+    p.dup ? el('p', { class: 'meta', style: 'color:var(--warn); font-weight:700' },
+      '⚠ 登録済みの ' + p.dup.id + '（' + p.dup.nick + ' さん）と同一人物の可能性があります（' + p.dup.reasons.join('、') + '）。承認する前に確かめてください。') : null,
     el('button', { class: 'btn main', onclick: () => act({ action: 'approve', row: p.row },
+      (p.dup ? '⚠ 登録済みの ' + p.dup.id + '（' + p.dup.nick + ' さん）と同一人物の可能性があります。\n' : '') +
       p.nick + ' さんを承認して、参加用のリンクをメールで送りますか？') }, '承認してリンクを送る'),
     el('p', { class: 'sub' }, '住所や電話番号は、', meiboLink(), 'で確認できます。')
   ));
