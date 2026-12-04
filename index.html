@@ -108,6 +108,11 @@
     font-size: 13px; font-weight: 400; border-radius: 999px;
     border: 1px solid rgba(255,255,255,.7); background: transparent; color: #fff;
   }
+  .text-btn {
+    display: inline-block; width: auto; margin: 12px 0 0; padding: 6px 14px;
+    font-size: 14px; font-weight: 400; border-radius: 999px;
+    border: 1px solid var(--green); background: #fff; color: var(--green);
+  }
   .picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .picker[hidden] { display: none; }
   .picker button {
@@ -158,7 +163,7 @@
   <div id="message" class="msg" hidden></div>
   <div id="events"></div>
 </main>
-<footer>みどりの工作室<span class="ver">v1.3</span></footer>
+<footer>みどりの工作室<span class="ver">v1.4</span></footer>
 
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzIkuLTYXdUmitcjlAZFayt67q8Q4vD7xNmYVSpo0JZHNm2M1TR9MYS8iZ4IUN6Mw/exec';
@@ -573,7 +578,7 @@
     sub.className = 'sub';
     sub.textContent = '登録フォームが開きます。運営が確認したあと、専用リンクをメールでお送りします。';
     const forgotBtn = document.createElement('button');
-    forgotBtn.className = 'icon-btn';
+    forgotBtn.className = 'text-btn';
     forgotBtn.textContent = 'リンクを忘れた方はこちら';
     const forgotBox = document.createElement('div');
     forgotBox.hidden = true;
