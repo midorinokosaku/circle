@@ -158,7 +158,7 @@
   <div id="message" class="msg" hidden></div>
   <div id="events"></div>
 </main>
-<footer>みどりの工作室<span class="ver">v1.2</span></footer>
+<footer>みどりの工作室<span class="ver">v1.3</span></footer>
 
 <script>
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbzIkuLTYXdUmitcjlAZFayt67q8Q4vD7xNmYVSpo0JZHNm2M1TR9MYS8iZ4IUN6Mw/exec';
@@ -186,6 +186,7 @@
     no_event: 'この日の予定が見つかりません。',
     busy: '混み合っています。少し待ってから、もう一度押してください。',
     bad_nick: 'ニックネームは1〜20文字で入れてください。',
+    bad_email: 'メールアドレスの形が正しくありません。',
     not_joined: 'この日には申し込んでいません。',
     bad_request: 'うまく送れませんでした。もう一度開き直してください。'
   };
@@ -571,7 +572,40 @@
     const sub = document.createElement('p');
     sub.className = 'sub';
     sub.textContent = '登録フォームが開きます。運営が確認したあと、専用リンクをメールでお送りします。';
-    card.append(h, p, a, sub);
+    const forgotBtn = document.createElement('button');
+    forgotBtn.className = 'icon-btn';
+    forgotBtn.textContent = 'リンクを忘れた方はこちら';
+    const forgotBox = document.createElement('div');
+    forgotBox.hidden = true;
+    const fwrap = document.createElement('div');
+    fwrap.className = 'nick-box';
+    const femail = document.createElement('input');
+    femail.type = 'email';
+    femail.setAttribute('aria-label', '登録したメールアドレス');
+    femail.placeholder = '登録したメールアドレス';
+    const fsend = document.createElement('button');
+    fsend.textContent = 'リンクを送る';
+    fsend.onclick = async () => {
+      const email = femail.value.trim();
+      if (!email) { showMessage('メールアドレスを入れてください。', true); return; }
+      fsend.disabled = true; femail.disabled = true;
+      try {
+        const data = await call({ action: 'forgot', email: email });
+        if (!data.ok) { showMessage(ERRORS[data.error] || ERRORS.bad_request, true); fsend.disabled = false; femail.disabled = false; return; }
+        forgotBox.hidden = true;
+        showMessage('登録されているメールアドレスの場合は、リンクをメールで送ります。届くまで少し時間がかかります。');
+      } catch (e) {
+        showMessage('通信できませんでした。電波の良いところで開き直してください。', true);
+        fsend.disabled = false; femail.disabled = false;
+      }
+    };
+    const fhint = document.createElement('p');
+    fhint.className = 'hint';
+    fhint.textContent = '会員登録をしたときのメールアドレスを入れてください。そのアドレス宛てに、元のリンクを送り直します。再登録はしないでください。';
+    fwrap.append(femail, fsend);
+    forgotBox.append(fwrap, fhint);
+    forgotBtn.onclick = () => { forgotBox.hidden = !forgotBox.hidden; if (!forgotBox.hidden) femail.focus(); };
+    card.append(h, p, a, sub, forgotBtn, forgotBox);
     return card;
   }
 
