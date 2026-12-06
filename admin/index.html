@@ -111,7 +111,7 @@
   <div id="message" class="msg" hidden></div>
   <div id="view"></div>
 </main>
-<footer>みどりの工作室 管理画面<span class="ver">v1.5</span></footer>
+<footer>みどりの工作室 管理画面<span class="ver">v1.6</span></footer>
 <script>
 const CLIENT_ID = '79767718688-kkcivdeojo19iaktbs2he97200ulnlio.apps.googleusercontent.com';
 const API_URL = 'https://script.google.com/macros/s/AKfycbxtI6yRRm6wFwVWxJaZZWr0A7KM1ohJ1hHwjubDS15ftzXF6ZZLXGheJjYkOlP4rYBk/exec';
@@ -571,7 +571,7 @@ function viewMail() {
         const ok = await act({ action: 'mailAll', subject: drafts.allSubject, body: drafts.allBody }, '有効な会員 ' + active + '人にメールを送りますか？');
         if (ok) { drafts.allSubject = ''; drafts.allBody = ''; render(); }
       } }, '全員に送る')),
-    el('p', { class: 'sub' }, 'メールは1人ずつ別々に届くので、ほかの人のアドレスは見えません。差出人は「みどりの工作室」です。申し込み・取り消しの確認メールは自動で届くので、ここで送る必要はありません。')
+    el('p', { class: 'sub' }, 'メールは1人ずつ別々に届くので、ほかの人のアドレスは見えません。差出人は「みどりの工作室」で、返信は送った管理者のアドレスに届きます。送ると、管理者全員に控えが1通届きます。申し込み・取り消しの確認メールは自動で届くので、ここで送る必要はありません。')
   ];
 }
 
