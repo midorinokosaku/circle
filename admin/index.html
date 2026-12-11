@@ -111,7 +111,7 @@
   <div id="message" class="msg" hidden></div>
   <div id="view"></div>
 </main>
-<footer>みどりの工作室 管理画面<span class="ver">v1.6</span></footer>
+<footer>みどりの工作室 管理画面<span class="ver">v1.7</span></footer>
 <script>
 const CLIENT_ID = '79767718688-kkcivdeojo19iaktbs2he97200ulnlio.apps.googleusercontent.com';
 const API_URL = 'https://script.google.com/macros/s/AKfycbxtI6yRRm6wFwVWxJaZZWr0A7KM1ohJ1hHwjubDS15ftzXF6ZZLXGheJjYkOlP4rYBk/exec';
@@ -234,9 +234,24 @@ async function refresh() {
   }
 }
 
+// 確認はブラウザ標準のダイアログでなく画面内のボタンで聞く
+// （自動操作では標準ダイアログがキャンセル扱いになり、送信できなかったため）
+function askConfirm(text) {
+  return new Promise(resolve => {
+    const m = document.getElementById('message');
+    m.hidden = false;
+    m.className = 'msg';
+    m.replaceChildren(text,
+      el('div', { class: 'row' },
+        el('button', { class: 'btn main', onclick: () => { message(''); resolve(true); } }, 'はい、実行する'),
+        el('button', { class: 'btn', onclick: () => { message(''); resolve(false); } }, 'やめる')));
+    m.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
 async function act(body, confirmText) {
   if (busy) return;
-  if (confirmText && !confirm(confirmText)) return;
+  if (confirmText && !(await askConfirm(confirmText))) return;
   busy = true;
   document.querySelectorAll('main button, main input, main select').forEach(b => b.disabled = true);
   message('処理しています…');
